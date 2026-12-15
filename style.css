@@ -1,0 +1,93 @@
+   :root {
+     --bg-peach: #ffcc99;
+     --bg-card: #ffd8b1;
+     --bg-highlight: #ffff00;
+     --pink: #ff0099;
+     --red-border: #e11d48;
+     --maroon: #881337;
+     --navy: #0f172a;
+     --purple-pill: #5b3cc4;
+     --purple-hover: #482ba6;
+     --green-time: #15803d;
+     --blue-btn: #0369a1;
+     --font-sans: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+   }
+
+   body {
+     font-family: var(--font-sans);
+     background-color: var(--bg-peach);
+   }
+
+   .market-list {
+     padding: 20px;
+   }
+
+   .market-block {
+     background-color: var(--bg-card);
+     border: 1px solid var(--red-border);
+     border-radius: 8px;
+     padding: 15px;
+     margin-bottom: 15px;
+   }
+
+   .market-top-row {
+     display: flex;
+     justify-content: space-between;
+     align-items: center;
+   }
+
+   .m-title {
+     font-size: 18px;
+     color: var(--maroon);
+   }
+
+   .m-result {
+     font-size: 24px;
+     color: var(--navy);
+   }
+
+   .m-time {
+     font-size: 14px;
+     color: var(--green-time);
+   }
+
+   .signal-panel {
+     margin-top: 10px;
+   }
+
+   .sig-group {
+     margin-bottom: 10px;
+   }
+
+   .sig-label {
+     display: flex;
+     justify-content: space-between;
+     font-size: 14px;
+     color: var(--purple-pill);
+   }
+
+   .badge-row {
+     display: flex;
+     gap: 10px;
+     margin-top: 5px;
+   }
+
+   .num-chip {
+     padding: 5px 10px;
+     border-radius: 20px;
+     font-size: 14px;
+     color: white;
+   }
+
+   .jodi {
+     background-color: var(--pink);
+   }
+
+   .pana {
+     background-color: var(--blue-btn);
+   }
+
+   .chip-pct {
+     font-size: 12px;
+     margin-left: 5px;
+   }
