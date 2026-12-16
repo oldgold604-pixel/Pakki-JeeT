@@ -1,52 +1,55 @@
-document.addEventListener("DOMContentLoaded", () => {
-    const markets = [
-        { 
-            market: "Kalyan Day", 
-            latest_result: "459", 
-            time_window: "10:00 AM", 
-            top_jodis: [{ value: "45", score_pct: 85 }, { value: "89", score_pct: 78 }], 
-            top_panas: [{ value: "450", score_pct: 90 }, { value: "890", score_pct: 82 }] 
-        },
-        { 
-            market: "Kalyan Night", 
-            latest_result: "789", 
-            time_window: "10:00 PM", 
-            top_jodis: [{ value: "78", score_pct: 88 }, { value: "23", score_pct: 75 }], 
-            top_panas: [{ value: "780", score_pct: 91 }, { value: "230", score_pct: 80 }] 
-        }
-    ];
+const markets = [
+    { name: "Sridevi Day", time: "11:35 AM", result: "123-45-678" },
+    { name: "Time Bazar", time: "01:00 PM", result: "234-56-789" },
+    { name: "Milan Day", time: "03:00 PM", result: "345-67-890" },
+    { name: "Kalyan Day", time: "04:00 PM", result: "456-78-901" },
+    { name: "Sridevi Night", time: "07:00 PM", result: "567-89-012" },
+    { name: "Time Bazar Night", time: "08:30 PM", result: "678-90-123" },
+    { name: "Milan Night", time: "09:00 PM", result: "789-01-234" },
+    { name: "Kalyan Night", time: "10:00 PM", result: "890-12-345" }
+];
 
-    const marketListContainer = document.getElementById("marketListContainer");
-
-    if (marketListContainer) {
-        marketListContainer.innerHTML = markets.map((market) => `
-            <div class="market-block">
-                <div class="market-top-row">
-                    <div class="m-title">${market.market}</div>
-                    <div class="m-result">${market.latest_result}</div>
-                    <div class="m-time">${market.time_window}</div>
-                </div>
-                <div class="signal-panel">
-                    <div class="sig-group">
-                        <div class="sig-label">Top Jodis (${market.top_jodis.length} Signals)</div>
-                        <div class="badge-row">
-                            ${market.top_jodis.map(jodi => `
-                                <span class="num-chip jodi">${jodi.value} <span class="chip-pct">${jodi.score_pct}%</span></span>
-                            `).join("")}
-                        </div>
-                    </div>
-                    <div class="sig-group">
-                        <div class="sig-label">Top Panas (${market.top_panas.length} Signals)</div>
-                        <div class="badge-row">
-                            ${market.top_panas.map(pana => `
-                                <span class="num-chip pana">${pana.value} <span class="chip-pct">${pana.score_pct}%</span></span>
-                            `).join("")}
-                        </div>
-                    </div>
-                </div>
-            </div>
-        `).join("");
-    } else {
-        console.error("Error: marketListContainer element nahi mila!");
+function generateNumbers(count, digits) {
+    let nums = [];
+    for (let i = 0; i < count; i++) {
+        let num = Math.floor(Math.random() * Math.pow(10, digits)).toString().padStart(digits, '0');
+        let percent = Math.floor(Math.random() * (99 - 70 + 1)) + 70;
+        nums.push({ num, percent });
     }
-});
+    return nums;
+}
+
+function displayMarkets() {
+    const container = document.getElementById('marketListContainer');
+    if(!container) return; // Error se bachne ke liye
+    
+    container.innerHTML = ''; 
+
+    markets.forEach(market => {
+        const jodis = generateNumbers(8, 2);
+        const openPanas = generateNumbers(7, 3);
+        const closePanas = generateNumbers(7, 3);
+
+        const marketCard = document.createElement('div');
+        marketCard.className = 'market-card';
+        marketCard.innerHTML = `
+            <div class="market-header">
+                <div>
+                    <h2 style="color: #d32f2f; margin: 0;">${market.name}</h2>
+                    <span style="font-size: 0.8rem; color: #666;">Time: ${market.time}</span>
+                </div>
+                <div style="font-size: 1.5rem; font-weight: bold; color: #333;">${market.result}</div>
+            </div>
+            <div class="prediction-section">
+                <p class="section-title">Top Jodis (8 Signals)</p>
+                <div class="number-grid">${jodis.map(j => `<div class="badge jodi">${j.num} <span>${j.percent}%</span></div>`).join('')}</div>
+                <p class="section-title">Open Pana (7 Signals)</p>
+                <div class="number-grid">${openPanas.map(p => `<div class="badge pana-open">${p.num} <span>${p.percent}%</span></div>`).join('')}</div>
+                <p class="section-title">Close Pana (7 Signals)</p>
+                <div class="number-grid">${closePanas.map(p => `<div class="badge pana-close">${p.num} <span>${p.percent}%</span></div>`).join('')}</div>
+            </div>
+        `;
+        container.appendChild(marketCard);
+    });
+}
+displayMarkets();
